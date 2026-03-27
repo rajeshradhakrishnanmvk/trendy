@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-panel">
+    <div>
+        <h2>Your library at a glance</h2>
+        <p>Track what you own, what you're reading, and what still needs your attention.</p>
+    </div>
+    <a class="button" href="{{ url_for('add_book') }}">Add another book</a>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total Books</span>
+        <strong class="stat-value">{{ stats['total'] or 0 }}</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Unread</span>
+        <strong class="stat-value">{{ stats['unread'] or 0 }}</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Reading</span>
+        <strong class="stat-value">{{ stats['reading'] or 0 }}</strong>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Read</span>
+        <strong class="stat-value">{{ stats['read'] or 0 }}</strong>
+    </div>
+</div>
+
+<section class="content-panel">
+    <div class="panel-header">
+        <div>
+            <h3>Library collection</h3>
+            <p>Search and manage your saved books.</p>
+        </div>
+    </div>
+
+    <form class="search" method="get" action="{{ url_for('index') }}">
+        <input type="text" name="q" placeholder="Search by title, author, or genre" value="{{ query }}" />
+        <button type="submit">Search</button>
+    </form>
+
+{% if books %}
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Status</th>
+            <th>Rating</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book['title'] }}</td>
+            <td>{{ book['author'] }}</td>
+            <td>{{ book['genre'] or '' }}</td>
+            <td>{{ book['year'] or '' }}</td>
+            <td>{{ book['status'] }}</td>
+            <td>{{ book['rating'] or '' }}</td>
+            <td>{{ book['notes'] or '' }}</td>
+            <td class="actions">
+                <a href="{{ url_for('edit_book', book_id=book['id']) }}">Edit</a>
+                <form method="post" action="{{ url_for('delete_book', book_id=book['id']) }}" onsubmit="return confirm('Delete this book?');">
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">No books yet. Add your first one.</p>
+{% endif %}
+</section>
+{% endblock %}

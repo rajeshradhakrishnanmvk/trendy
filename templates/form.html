@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form class="book-form" method="post">
+    <label>Title</label>
+    <input type="text" name="title" required value="{{ book['title'] if book else '' }}" />
+
+    <label>Author</label>
+    <input type="text" name="author" required value="{{ book['author'] if book else '' }}" />
+
+    <label>Genre</label>
+    <input type="text" name="genre" value="{{ book['genre'] if book else '' }}" />
+
+    <label>Year</label>
+    <input type="number" name="year" value="{{ book['year'] if book else '' }}" />
+
+    <label>Status</label>
+    <select name="status">
+        {% set current = book['status'] if book else 'unread' %}
+        <option value="unread" {% if current == 'unread' %}selected{% endif %}>Unread</option>
+        <option value="reading" {% if current == 'reading' %}selected{% endif %}>Reading</option>
+        <option value="read" {% if current == 'read' %}selected{% endif %}>Read</option>
+    </select>
+
+    <label>Rating (1-5)</label>
+    <input type="number" min="1" max="5" name="rating" value="{{ book['rating'] if book else '' }}" />
+
+    <label>Notes</label>
+    <textarea name="notes" rows="5">{{ book['notes'] if book else '' }}</textarea>
+
+    <div class="form-actions">
+        <button type="submit">{{ action }} Book</button>
+        <a href="{{ url_for('index') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
